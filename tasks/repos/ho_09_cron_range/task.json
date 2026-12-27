@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_09_cron_range",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "off_by_one",
+  "title": "Include inclusive end bound in cron step range",
+  "description": "Fix cron field range parsing so a-b/step includes b when reachable.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/fields.py",
+    "src/matcher.py",
+    "src/schedule.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_schedule.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_schedule_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_schedule.py": "ec5e45522614a7c5bd95a711851b51ed1404d340676e30127ea140102fff0680"
+  },
+  "notes": ""
+}

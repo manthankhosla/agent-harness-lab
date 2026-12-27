@@ -1,0 +1,24 @@
+{
+  "task_id": "seed_07_word_wrap",
+  "split": "memory_seed",
+  "difficulty": "medium",
+  "bug_type": "off_by_one",
+  "title": "Account for joining space in word wrapper",
+  "description": "Fix line width calculation so joined words never exceed max_width.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/measure.py",
+    "src/wrapper.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_wrapper.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_wrapper_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_wrapper.py": "60b93ec78f8576b5e06f75f5aa0a853f025a4f2c52e2edf70caa707af6157786"
+  },
+  "notes": ""
+}

@@ -1,0 +1,23 @@
+{
+  "task_id": "seed_03_csv_row",
+  "split": "memory_seed",
+  "difficulty": "easy",
+  "bug_type": "missing_edge_case",
+  "title": "Handle empty string in simple CSV row parser",
+  "description": "Return an empty list for blank CSV lines instead of [''].",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/csv_line.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_csv_line.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_csv_line_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_csv_line.py": "c8265c12a03eb7c7dbaf1d3ae4a08dcb0b8d1ca4bbb80ac2fb788694edfa94fb"
+  },
+  "notes": ""
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_08_run_length",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "off_by_one",
+  "title": "Flush final character run in run-length encoder",
+  "description": "Fix run_length_encode so the trailing run is not dropped.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/rle.py",
+    "src/tokens.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_rle.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_rle_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_rle.py": "0d0b8402a9de9a59e7f651738c3ecc1686fbfa30f52942ef2df49a1d1510ccda"
+  },
+  "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_25_order_quote",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "state_mutation",
+  "title": "Keep resting order quantities unchanged during quote_fill",
+  "description": "Make quote_fill read-only so quoting a fill does not consume resting book liquidity.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/book.py",
+    "src/matcher.py",
+    "src/order.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_book.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_book_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_book.py": "649d012136fcccb51da977203ab4cb9cb5aad2507830e2f2eb6eec42dabcc5c2"
+  },
+  "notes": ""
+}

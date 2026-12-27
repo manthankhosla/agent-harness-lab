@@ -1,0 +1,23 @@
+{
+  "task_id": "ho_06_moving_avg",
+  "split": "held_out",
+  "difficulty": "easy",
+  "bug_type": "off_by_one",
+  "title": "Fix sliding window slice bounds in moving_average",
+  "description": "Fix moving_average so all valid trailing windows including the final window are computed.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/stats.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_stats.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_stats_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_stats.py": "d0fa000471925a285c32fb4bb375bfd3ef57c9e9fa6b48117afce200ba4ef196"
+  },
+  "notes": ""
+}

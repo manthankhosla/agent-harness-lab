@@ -1,0 +1,24 @@
+{
+  "task_id": "seed_10_grid_preview",
+  "split": "memory_seed",
+  "difficulty": "hard",
+  "bug_type": "state_mutation",
+  "title": "Keep original grid untouched in preview_flip_horizontal",
+  "description": "Make preview_flip_horizontal return a new flipped grid without mutating the input rows.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/grid.py",
+    "src/transform.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_transform.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_transform_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_transform.py": "6781d0136cb7c88498ce40400b6caa3fcc1ca221c3b296b20e2e2dff06c2d6c2"
+  },
+  "notes": ""
+}

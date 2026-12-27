@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_14_path_extract",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "missing_edge_case",
+  "title": "Return default on None or out-of-range index in path lookup",
+  "description": "Fix extract_path so missing keys, None intermediates, or bad list indices return default safely.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/extract.py",
+    "src/lexer.py",
+    "src/resolver.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_extract.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_extract_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_extract.py": "4d37f535fc6b0a1a22b7956d824e64ef6df8a132d1453b56f7b8b3f41049719f"
+  },
+  "notes": ""
+}

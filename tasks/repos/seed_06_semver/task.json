@@ -1,0 +1,24 @@
+{
+  "task_id": "seed_06_semver",
+  "split": "memory_seed",
+  "difficulty": "medium",
+  "bug_type": "wrong_operator",
+  "title": "Fix minimum version check in satisfies_min",
+  "description": "Fix satisfies_min so a version equal to min_version passes.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/parser.py",
+    "src/semver.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_semver.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_semver_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_semver.py": "e399b45e47b3f60f23e119a7418d22adccc4cdcfaba71f60e90e9956f3921849"
+  },
+  "notes": ""
+}

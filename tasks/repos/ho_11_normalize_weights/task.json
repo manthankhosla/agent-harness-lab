@@ -1,0 +1,23 @@
+{
+  "task_id": "ho_11_normalize_weights",
+  "split": "held_out",
+  "difficulty": "easy",
+  "bug_type": "missing_edge_case",
+  "title": "Handle all-zero or empty weights in normalize_weights",
+  "description": "Return uniform weights (or [] for empty input) when sum of weights is zero.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/weights.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_weights.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_weights_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_weights.py": "06e5c0747e2bbcdf1a44163421bcf11687feda1c025dc216da28350a42dd3bd8"
+  },
+  "notes": ""
+}

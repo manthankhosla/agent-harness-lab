@@ -1,0 +1,24 @@
+{
+  "task_id": "seed_05_tag_registry",
+  "split": "memory_seed",
+  "difficulty": "medium",
+  "bug_type": "state_mutation",
+  "title": "Return defensive copy from TagIndex.tags_for",
+  "description": "Prevent callers mutating the list returned by tags_for from corrupting stored tags.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/index.py",
+    "src/store.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_index.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_index_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_index.py": "28dc54a4d7e6196da59e65644e90c058a5a3290462f3e62935f302244ac4c033"
+  },
+  "notes": ""
+}

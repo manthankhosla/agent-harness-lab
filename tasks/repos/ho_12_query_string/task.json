@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_12_query_string",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "missing_edge_case",
+  "title": "Handle bare flags and equals inside URL query values",
+  "description": "Fix parse_query so bare parameters without '=' map to '' and '=' inside values is kept.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/codec.py",
+    "src/query.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_query.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_query_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_query.py": "129fc7f443a8f46dcf0779287baeee43cb6d6d3e0b79024001bc0aa953334a9b"
+  },
+  "notes": ""
+}

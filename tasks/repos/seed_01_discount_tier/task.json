@@ -1,0 +1,23 @@
+{
+  "task_id": "seed_01_discount_tier",
+  "split": "memory_seed",
+  "difficulty": "easy",
+  "bug_type": "wrong_operator",
+  "title": "Include boundary threshold in discount tier",
+  "description": "Fix tier_discount so totals >= 100.0 receive the 15% discount.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/pricing.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_pricing.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_pricing_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_pricing.py": "8fcdb284d18f1998aba196130e75993936aa96233a116356300979184938da9d"
+  },
+  "notes": ""
+}

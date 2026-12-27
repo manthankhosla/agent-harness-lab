@@ -9,8 +9,9 @@ from tasks.specs_dev import DEV_SPECS
 
 def test_manifest_matches_dev_specs():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest["total_tasks"] == len(DEV_SPECS) == 10
-    bug_types = {t["bug_type"] for t in manifest["tasks"]}
+    dev_tasks = [t for t in manifest["tasks"] if t["split"] == "dev"]
+    assert len(dev_tasks) == len(DEV_SPECS) == 10
+    bug_types = {t["bug_type"] for t in dev_tasks}
     assert bug_types == {
         "wrong_operator",
         "off_by_one",

@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_03_circuit_breaker",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "wrong_operator",
+  "title": "Trip circuit breaker when failures reach threshold",
+  "description": "Fix CircuitBreaker so consecutive failures >= threshold transition state to OPEN.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/breaker.py",
+    "src/state.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_breaker.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_breaker_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_breaker.py": "b97c1cda4b66deed83b04a51dafdea9da6dd586ce8c0b6a124a52e42fe426cdf"
+  },
+  "notes": ""
+}

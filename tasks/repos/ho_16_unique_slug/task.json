@@ -1,0 +1,23 @@
+{
+  "task_id": "ho_16_unique_slug",
+  "split": "held_out",
+  "difficulty": "easy",
+  "bug_type": "wrong_default",
+  "title": "Start duplicate slug suffix counter at 2 by default",
+  "description": "Fix unique_slug default start_index so first collision becomes '<slug>-2'.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/slugger.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_slugger.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_slugger_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_slugger.py": "7754f99e77a1e99f5258b2876b320bf3a27bd9d1f775f2ab3154b757eced997b"
+  },
+  "notes": ""
+}

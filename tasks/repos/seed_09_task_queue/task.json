@@ -1,0 +1,25 @@
+{
+  "task_id": "seed_09_task_queue",
+  "split": "memory_seed",
+  "difficulty": "hard",
+  "bug_type": "wrong_default",
+  "title": "Eliminate shared mutable metadata default in Job",
+  "description": "Fix Job creation so metadata dicts are not shared across queued jobs.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/job.py",
+    "src/queue.py",
+    "src/worker.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_worker.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_worker_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_worker.py": "2ff643700113e2aa363a306137919bf9efcc23ccdeaa7b7f6c92d7169b79383c"
+  },
+  "notes": ""
+}

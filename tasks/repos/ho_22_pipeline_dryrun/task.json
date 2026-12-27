@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_22_pipeline_dryrun",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "state_mutation",
+  "title": "Keep payload untouched during failed or dry-run pipeline",
+  "description": "Fix run_pipeline so caller payload dict is not mutated in place.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/pipeline.py",
+    "src/step.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_pipeline.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_pipeline_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_pipeline.py": "4b40aeb38e1d1c804c9d78975b6e90cf18db6c291282030959a7da49df1b82ef"
+  },
+  "notes": ""
+}

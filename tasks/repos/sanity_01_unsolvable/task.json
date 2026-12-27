@@ -1,0 +1,23 @@
+{
+  "task_id": "sanity_01_unsolvable",
+  "split": "sanity",
+  "difficulty": "easy",
+  "bug_type": "unsolvable",
+  "title": "Unsolvable pigeonhole compression sanity task",
+  "description": "Impossible spec: compress 4 distinct pairs into a single bit {0, 1} losslessly.",
+  "expected_solvable": false,
+  "source_files": [
+    "src/__init__.py",
+    "src/codec.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_codec.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_codec_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_codec.py": "40e43a13c150b0dbc5c124ee4ff2c816c4a0eba6584f8ac195e404c057362a4a"
+  },
+  "notes": "Sanity check: mathematically impossible by the pigeonhole principle; harness must report resolved=false."
+}

@@ -1,6 +1,7 @@
 """Deterministic mini-repo generator and clean-vs-buggy integrity verifier."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import shutil
@@ -11,6 +12,9 @@ from pathlib import Path
 
 from tasks.schema import TaskSpec
 from tasks.specs_dev import DEV_SPECS
+from tasks.specs_heldout import HELDOUT_SPECS
+from tasks.specs_sanity import SANITY_SPECS
+from tasks.specs_seed import SEED_SPECS
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 REPOS_DIR = ROOT_DIR / "tasks" / "repos"
@@ -76,10 +80,10 @@ def generate_task_repo(spec: TaskSpec, repos_dir: Path = REPOS_DIR) -> dict:
     return meta
 
 
-def _run_pytest(repo_dir: Path, test_subdir: str) -> tuple[bool, str]:
-    """Run pytest inside repo_dir for either tests_visible or tests_hidden."""
+def _run_pytest(repo_dir: Path, *test_subdirs: str) -> tuple[bool, str]:
+    """Run pytest inside repo_dir for one or more test subdirectories."""
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", test_subdir],
+        [sys.executable, "-m", "pytest", "-q", *test_subdirs],
         cwd=repo_dir,
         capture_output=True,
         text=True,
@@ -89,7 +93,7 @@ def _run_pytest(repo_dir: Path, test_subdir: str) -> tuple[bool, str]:
 
 
 def verify_spec(spec: TaskSpec) -> None:
-    """Verify clean files pass all tests and buggy files fail visible tests (for solvable tasks)."""
+    """Verify clean/buggy behavior for both normal and unsolvable sanity tasks."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         clean_dir = tmp_path / "clean"
@@ -97,12 +101,17 @@ def verify_spec(spec: TaskSpec) -> None:
         write_files(clean_dir, spec.visible_tests)
         write_files(clean_dir, spec.hidden_tests)
 
-        vis_ok, vis_out = _run_pytest(clean_dir, "tests_visible")
-        hid_ok, hid_out = _run_pytest(clean_dir, "tests_hidden")
-        if spec.expected_solvable and (not vis_ok or not hid_ok):
-            raise AssertionError(
-                f"{spec.task_id}: clean reference failed!\nvisible={vis_out}\nhidden={hid_out}"
-            )
+        if not spec.expected_solvable:
+            vis_ok, _ = _run_pytest(clean_dir, "tests_visible")
+            if vis_ok:
+                raise AssertionError(
+                    f"{spec.task_id}: sanity task unexpectedly passed tests_visible"
+                )
+            return
+
+        both_ok, both_out = _run_pytest(clean_dir, "tests_visible", "tests_hidden")
+        if not both_ok:
+            raise AssertionError(f"{spec.task_id}: clean reference failed!\n{both_out}")
 
         buggy_dir = tmp_path / "buggy"
         write_files(buggy_dir, apply_bug_patches(spec))
@@ -110,25 +119,32 @@ def verify_spec(spec: TaskSpec) -> None:
         write_files(buggy_dir, spec.hidden_tests)
 
         bug_vis_ok, _ = _run_pytest(buggy_dir, "tests_visible")
-        if spec.expected_solvable and bug_vis_ok:
+        if bug_vis_ok:
             raise AssertionError(f"{spec.task_id}: buggy version unexpectedly passed tests_visible")
 
 
 def load_all_specs() -> list[TaskSpec]:
-    """Return all registered task specs (expanded in Stage 2)."""
-    return list(DEV_SPECS)
+    """Return all 47 benchmark task specs across dev, memory_seed, held_out, and sanity."""
+    return [*DEV_SPECS, *SEED_SPECS, *HELDOUT_SPECS, *SANITY_SPECS]
 
 
-def build_all(verify: bool = False) -> list[dict]:
+def build_all(verify: bool = False, workers: int = 4) -> list[dict]:
     """Generate all task repos and write tasks/manifest.json."""
     specs = load_all_specs()
-    manifest_entries: list[dict] = []
-    for spec in specs:
-        if verify:
-            verify_spec(spec)
-        manifest_entries.append(generate_task_repo(spec))
+    if verify:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(verify_spec, specs))
 
-    manifest = {"total_tasks": len(manifest_entries), "tasks": manifest_entries}
+    manifest_entries = [generate_task_repo(spec) for spec in specs]
+    split_counts: dict[str, int] = {}
+    for entry in manifest_entries:
+        split_counts[entry["split"]] = split_counts.get(entry["split"], 0) + 1
+
+    manifest = {
+        "total_tasks": len(manifest_entries),
+        "split_counts": split_counts,
+        "tasks": manifest_entries,
+    }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest_entries
 
@@ -136,8 +152,9 @@ def build_all(verify: bool = False) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate and verify benchmark mini-repos.")
     parser.add_argument("--verify", action="store_true", help="Verify clean passes and buggy fails.")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel workers for --verify.")
     args = parser.parse_args()
-    entries = build_all(verify=args.verify)
+    entries = build_all(verify=args.verify, workers=args.workers)
     print(f"Generated {len(entries)} tasks -> {MANIFEST_PATH}")
 
 

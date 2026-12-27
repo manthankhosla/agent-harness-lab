@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_23_graph_virtual_edge",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "state_mutation",
+  "title": "Deep-copy adjacency lists in with_virtual_edge",
+  "description": "Fix with_virtual_edge so adding a hypothetical edge does not mutate caller's graph.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/graph.py",
+    "src/node.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_graph.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_graph_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_graph.py": "5dabe6011bf98c5c778bcdbd0450a69271e8b9e04a51760d3eb2e61a21eb5560"
+  },
+  "notes": ""
+}

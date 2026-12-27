@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_19_session_store",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "wrong_default",
+  "title": "Isolate default scopes list across Session instances",
+  "description": "Fix Session default scopes so scopes granted to one session do not leak into subsequent sessions.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/session.py",
+    "src/store.py",
+    "src/token.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_session.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_session_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_session.py": "e1be1aa5bbf144ab72b062c01882fd89b17f5aebc5803548afe5acf3848f73ea"
+  },
+  "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_05_access_policy",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "wrong_operator",
+  "title": "Enforce explicit deny override in RBAC evaluator",
+  "description": "Fix policy evaluator so any matching deny rule overrides allow rules.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/evaluator.py",
+    "src/roles.py",
+    "src/rules.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_evaluator.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_evaluator_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_evaluator.py": "b4040f3e6c54deadd2c76d9087fd9913104c76ebf4d49dc1b451d3bff3199093"
+  },
+  "notes": ""
+}

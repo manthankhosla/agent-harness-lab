@@ -1,0 +1,23 @@
+{
+  "task_id": "ho_21_top_k_scores",
+  "split": "held_out",
+  "difficulty": "easy",
+  "bug_type": "state_mutation",
+  "title": "Avoid sorting caller list in-place in top_k_scores",
+  "description": "Make top_k_scores return highest k scores without mutating the caller's list order.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/leaderboard.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_leaderboard.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_leaderboard_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_leaderboard.py": "c8e20b810649901010183d6c116107ca5d49a962897ae92c662b4ceace7ba193"
+  },
+  "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "ho_20_metrics_buckets",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "wrong_default",
+  "title": "Isolate histogram bucket dicts across MetricsCollector instances",
+  "description": "Fix MetricsCollector so separate collectors do not share recorded sample buckets.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/aggregator.py",
+    "src/buckets.py",
+    "src/sample.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_aggregator.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_aggregator_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_aggregator.py": "38a058afb76630e221ee8dd6d04b4f11ef23c20b106151fdb7b164eaf02bc814"
+  },
+  "notes": ""
+}

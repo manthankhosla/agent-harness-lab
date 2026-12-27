@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_13_flatten_dict",
+  "split": "held_out",
+  "difficulty": "medium",
+  "bug_type": "missing_edge_case",
+  "title": "Preserve empty nested dict leaves when flattening",
+  "description": "Fix flatten_dict so empty nested dicts like {'a': {}} map to {'a': {}} instead of disappearing.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/flatten.py",
+    "src/keys.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_flatten.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_flatten_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_flatten.py": "dbf88139a11d5d6962c9283dc7c02707a0d6a7b967e2b33cd889b2d072163e71"
+  },
+  "notes": ""
+}

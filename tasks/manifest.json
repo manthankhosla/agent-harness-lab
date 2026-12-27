@@ -1,5 +1,11 @@
 {
-  "total_tasks": 10,
+  "total_tasks": 47,
+  "split_counts": {
+    "dev": 10,
+    "memory_seed": 10,
+    "held_out": 25,
+    "sanity": 2
+  },
   "tasks": [
     {
       "task_id": "dev_01_intervals",
@@ -239,6 +245,893 @@
         "tests_visible/test_ledger.py": "7a1fe949ac10b3b1277b9225f04f5f618e39d96c9e0bd7bf70c897b95e2dd2be"
       },
       "notes": ""
+    },
+    {
+      "task_id": "seed_01_discount_tier",
+      "split": "memory_seed",
+      "difficulty": "easy",
+      "bug_type": "wrong_operator",
+      "title": "Include boundary threshold in discount tier",
+      "description": "Fix tier_discount so totals >= 100.0 receive the 15% discount.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/pricing.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_pricing.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_pricing_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_pricing.py": "8fcdb284d18f1998aba196130e75993936aa96233a116356300979184938da9d"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_02_ring_buffer",
+      "split": "memory_seed",
+      "difficulty": "easy",
+      "bug_type": "off_by_one",
+      "title": "Fix RingBuffer full capacity check",
+      "description": "Allow RingBuffer to store full capacity items before overwriting oldest.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/ring.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_ring.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_ring_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_ring.py": "d51af44cfb83ba0f2d3d32fef7775499baaac050697a09aaef54fac5d53dbf37"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_03_csv_row",
+      "split": "memory_seed",
+      "difficulty": "easy",
+      "bug_type": "missing_edge_case",
+      "title": "Handle empty string in simple CSV row parser",
+      "description": "Return an empty list for blank CSV lines instead of [''].",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/csv_line.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_csv_line.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_csv_line_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_csv_line.py": "c8265c12a03eb7c7dbaf1d3ae4a08dcb0b8d1ca4bbb80ac2fb788694edfa94fb"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_04_window_opts",
+      "split": "memory_seed",
+      "difficulty": "medium",
+      "bug_type": "wrong_default",
+      "title": "Default WindowOptions inclusive flag to True",
+      "description": "Fix WindowOptions default so range_contains includes both endpoints by default.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/options.py",
+        "src/window.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_window.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_window_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_window.py": "96a84af111d77e6207189093185952d89afcd30683d3f38b1bbb72d5e79e4960"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_05_tag_registry",
+      "split": "memory_seed",
+      "difficulty": "medium",
+      "bug_type": "state_mutation",
+      "title": "Return defensive copy from TagIndex.tags_for",
+      "description": "Prevent callers mutating the list returned by tags_for from corrupting stored tags.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/index.py",
+        "src/store.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_index.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_index_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_index.py": "28dc54a4d7e6196da59e65644e90c058a5a3290462f3e62935f302244ac4c033"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_06_semver",
+      "split": "memory_seed",
+      "difficulty": "medium",
+      "bug_type": "wrong_operator",
+      "title": "Fix minimum version check in satisfies_min",
+      "description": "Fix satisfies_min so a version equal to min_version passes.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/parser.py",
+        "src/semver.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_semver.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_semver_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_semver.py": "e399b45e47b3f60f23e119a7418d22adccc4cdcfaba71f60e90e9956f3921849"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_07_word_wrap",
+      "split": "memory_seed",
+      "difficulty": "medium",
+      "bug_type": "off_by_one",
+      "title": "Account for joining space in word wrapper",
+      "description": "Fix line width calculation so joined words never exceed max_width.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/measure.py",
+        "src/wrapper.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_wrapper.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_wrapper_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_wrapper.py": "60b93ec78f8576b5e06f75f5aa0a853f025a4f2c52e2edf70caa707af6157786"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_08_env_expand",
+      "split": "memory_seed",
+      "difficulty": "hard",
+      "bug_type": "missing_edge_case",
+      "title": "Use fallback default when env var is missing or empty",
+      "description": "Fix ${VAR:-default} template expansion when VAR is present in env with an empty string value.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/expander.py",
+        "src/tokens.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_expander.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_expander_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_expander.py": "98110186904b25aa3bd49cbe53e02967583a6d67658b49c698f53fe37d285838"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_09_task_queue",
+      "split": "memory_seed",
+      "difficulty": "hard",
+      "bug_type": "wrong_default",
+      "title": "Eliminate shared mutable metadata default in Job",
+      "description": "Fix Job creation so metadata dicts are not shared across queued jobs.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/job.py",
+        "src/queue.py",
+        "src/worker.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_worker.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_worker_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_worker.py": "2ff643700113e2aa363a306137919bf9efcc23ccdeaa7b7f6c92d7169b79383c"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "seed_10_grid_preview",
+      "split": "memory_seed",
+      "difficulty": "hard",
+      "bug_type": "state_mutation",
+      "title": "Keep original grid untouched in preview_flip_horizontal",
+      "description": "Make preview_flip_horizontal return a new flipped grid without mutating the input rows.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/grid.py",
+        "src/transform.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_transform.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_transform_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_transform.py": "6781d0136cb7c88498ce40400b6caa3fcc1ca221c3b296b20e2e2dff06c2d6c2"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_01_price_filter",
+      "split": "held_out",
+      "difficulty": "easy",
+      "bug_type": "wrong_operator",
+      "title": "Include inclusive bounds in filter_by_price",
+      "description": "Fix filter_by_price so items matching min_price or max_price are included.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/catalog.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_catalog.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_catalog_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_catalog.py": "2d4a6264c857332e5decef41f43357f9173be372ae0699a2e1ceabbaf82bb6b1"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_02_ttl_store",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "wrong_operator",
+      "title": "Expire TTL entries at exact expiry timestamp",
+      "description": "Fix TTLStore so entries expire when now >= expires_at.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/clock.py",
+        "src/ttl.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_ttl.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_ttl_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_ttl.py": "67a1c27524065a9b60988441b9bcc7c764118b4e23637e8c4d0296fe3fe30e52"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_03_circuit_breaker",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "wrong_operator",
+      "title": "Trip circuit breaker when failures reach threshold",
+      "description": "Fix CircuitBreaker so consecutive failures >= threshold transition state to OPEN.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/breaker.py",
+        "src/state.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_breaker.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_breaker_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_breaker.py": "b97c1cda4b66deed83b04a51dafdea9da6dd586ce8c0b6a124a52e42fe426cdf"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_04_leap_year",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "wrong_operator",
+      "title": "Fix Gregorian leap-year divisibility rule",
+      "description": "Fix is_leap_year so century years not divisible by 400 (like 1900) return False.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/calendar_rules.py",
+        "src/days.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_calendar.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_calendar_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_calendar.py": "b8d06b6e9fea1e532f360354988cc9842502326d914a1fdd1875d8c43f51924d"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_05_access_policy",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "wrong_operator",
+      "title": "Enforce explicit deny override in RBAC evaluator",
+      "description": "Fix policy evaluator so any matching deny rule overrides allow rules.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/evaluator.py",
+        "src/roles.py",
+        "src/rules.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_evaluator.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_evaluator_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_evaluator.py": "b4040f3e6c54deadd2c76d9087fd9913104c76ebf4d49dc1b451d3bff3199093"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_06_moving_avg",
+      "split": "held_out",
+      "difficulty": "easy",
+      "bug_type": "off_by_one",
+      "title": "Fix sliding window slice bounds in moving_average",
+      "description": "Fix moving_average so all valid trailing windows including the final window are computed.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/stats.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_stats.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_stats_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_stats.py": "d0fa000471925a285c32fb4bb375bfd3ef57c9e9fa6b48117afce200ba4ef196"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_07_binary_search",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "off_by_one",
+      "title": "Include final index in lower_bound binary search",
+      "description": "Fix lower_bound upper index initialization so target greater than all elements returns len(nums).",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/bounds.py",
+        "src/search.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_search.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_search_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_search.py": "bec1ea49c82230628411272cb0d7185fedac9b7ff6c3e4f26537c91769554ae6"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_08_run_length",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "off_by_one",
+      "title": "Flush final character run in run-length encoder",
+      "description": "Fix run_length_encode so the trailing run is not dropped.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/rle.py",
+        "src/tokens.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_rle.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_rle_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_rle.py": "0d0b8402a9de9a59e7f651738c3ecc1686fbfa30f52942ef2df49a1d1510ccda"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_09_cron_range",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "off_by_one",
+      "title": "Include inclusive end bound in cron step range",
+      "description": "Fix cron field range parsing so a-b/step includes b when reachable.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/fields.py",
+        "src/matcher.py",
+        "src/schedule.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_schedule.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_schedule_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_schedule.py": "ec5e45522614a7c5bd95a711851b51ed1404d340676e30127ea140102fff0680"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_10_edit_distance",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "off_by_one",
+      "title": "Fix DP loop upper bound in Levenshtein edit distance",
+      "description": "Fix edit_distance so the final character of both strings is compared.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/distance.py",
+        "src/matrix.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_distance.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_distance_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_distance.py": "e1a031edafd0780162c83a7ec015a4d04c3dd2b47f44f46bb9d0f7a5b1afaf54"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_11_normalize_weights",
+      "split": "held_out",
+      "difficulty": "easy",
+      "bug_type": "missing_edge_case",
+      "title": "Handle all-zero or empty weights in normalize_weights",
+      "description": "Return uniform weights (or [] for empty input) when sum of weights is zero.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/weights.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_weights.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_weights_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_weights.py": "06e5c0747e2bbcdf1a44163421bcf11687feda1c025dc216da28350a42dd3bd8"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_12_query_string",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "missing_edge_case",
+      "title": "Handle bare flags and equals inside URL query values",
+      "description": "Fix parse_query so bare parameters without '=' map to '' and '=' inside values is kept.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/codec.py",
+        "src/query.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_query.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_query_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_query.py": "129fc7f443a8f46dcf0779287baeee43cb6d6d3e0b79024001bc0aa953334a9b"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_13_flatten_dict",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "missing_edge_case",
+      "title": "Preserve empty nested dict leaves when flattening",
+      "description": "Fix flatten_dict so empty nested dicts like {'a': {}} map to {'a': {}} instead of disappearing.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/flatten.py",
+        "src/keys.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_flatten.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_flatten_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_flatten.py": "dbf88139a11d5d6962c9283dc7c02707a0d6a7b967e2b33cd889b2d072163e71"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_14_path_extract",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "missing_edge_case",
+      "title": "Return default on None or out-of-range index in path lookup",
+      "description": "Fix extract_path so missing keys, None intermediates, or bad list indices return default safely.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/extract.py",
+        "src/lexer.py",
+        "src/resolver.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_extract.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_extract_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_extract.py": "4d37f535fc6b0a1a22b7956d824e64ef6df8a132d1453b56f7b8b3f41049719f"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_15_dep_resolver",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "missing_edge_case",
+      "title": "Handle unconstrained packages in dependency lockfile resolver",
+      "description": "Fix resolve_pins so a package with an empty requirement list resolves to latest available version.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/lockfile.py",
+        "src/models.py",
+        "src/solver.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_lockfile.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_lockfile_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_lockfile.py": "c9d1760bd650ec719559d46ba49a89ccb6d8ffb4904ecc0123429aa75bc1b35e"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_16_unique_slug",
+      "split": "held_out",
+      "difficulty": "easy",
+      "bug_type": "wrong_default",
+      "title": "Start duplicate slug suffix counter at 2 by default",
+      "description": "Fix unique_slug default start_index so first collision becomes '<slug>-2'.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/slugger.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_slugger.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_slugger_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_slugger.py": "7754f99e77a1e99f5258b2876b320bf3a27bd9d1f775f2ab3154b757eced997b"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_17_header_map",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "wrong_default",
+      "title": "Default HeaderMap to case-insensitive lookups",
+      "description": "Fix HeaderMap default so HTTP headers match case-insensitively by default.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/headers.py",
+        "src/normalize.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_headers.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_headers_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_headers.py": "1fff0ca0bd8783148ec5cbc702da40754c063e1671772ccd522e08f7fc7258f6"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_18_table_align",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "wrong_default",
+      "title": "Default format_cell alignment to left",
+      "description": "Fix format_table default alignment to left-justify text columns.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/table.py",
+        "src/widths.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_table.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_table_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_table.py": "a5db5710fa8f933392ce38df28d91dd222b72168d5aa7784dd3abdf7f0ecc1bc"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_19_session_store",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "wrong_default",
+      "title": "Isolate default scopes list across Session instances",
+      "description": "Fix Session default scopes so scopes granted to one session do not leak into subsequent sessions.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/session.py",
+        "src/store.py",
+        "src/token.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_session.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_session_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_session.py": "e1be1aa5bbf144ab72b062c01882fd89b17f5aebc5803548afe5acf3848f73ea"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_20_metrics_buckets",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "wrong_default",
+      "title": "Isolate histogram bucket dicts across MetricsCollector instances",
+      "description": "Fix MetricsCollector so separate collectors do not share recorded sample buckets.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/aggregator.py",
+        "src/buckets.py",
+        "src/sample.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_aggregator.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_aggregator_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_aggregator.py": "38a058afb76630e221ee8dd6d04b4f11ef23c20b106151fdb7b164eaf02bc814"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_21_top_k_scores",
+      "split": "held_out",
+      "difficulty": "easy",
+      "bug_type": "state_mutation",
+      "title": "Avoid sorting caller list in-place in top_k_scores",
+      "description": "Make top_k_scores return highest k scores without mutating the caller's list order.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/leaderboard.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_leaderboard.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_leaderboard_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_leaderboard.py": "c8e20b810649901010183d6c116107ca5d49a962897ae92c662b4ceace7ba193"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_22_pipeline_dryrun",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "state_mutation",
+      "title": "Keep payload untouched during failed or dry-run pipeline",
+      "description": "Fix run_pipeline so caller payload dict is not mutated in place.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/pipeline.py",
+        "src/step.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_pipeline.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_pipeline_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_pipeline.py": "4b40aeb38e1d1c804c9d78975b6e90cf18db6c291282030959a7da49df1b82ef"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_23_graph_virtual_edge",
+      "split": "held_out",
+      "difficulty": "medium",
+      "bug_type": "state_mutation",
+      "title": "Deep-copy adjacency lists in with_virtual_edge",
+      "description": "Fix with_virtual_edge so adding a hypothetical edge does not mutate caller's graph.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/graph.py",
+        "src/node.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_graph.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_graph_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_graph.py": "5dabe6011bf98c5c778bcdbd0450a69271e8b9e04a51760d3eb2e61a21eb5560"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_24_undo_history",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "state_mutation",
+      "title": "Snapshot document lines by copy in undo history",
+      "description": "Fix SnapshotBuffer so editing the document after saving a snapshot does not corrupt undo.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/document.py",
+        "src/history.py",
+        "src/snapshot.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_history.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_history_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_history.py": "5185fa141eff0b284a62e43053f6c5794d767fadd9e0834eb847480e8f8b9e51"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "ho_25_order_quote",
+      "split": "held_out",
+      "difficulty": "hard",
+      "bug_type": "state_mutation",
+      "title": "Keep resting order quantities unchanged during quote_fill",
+      "description": "Make quote_fill read-only so quoting a fill does not consume resting book liquidity.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/book.py",
+        "src/matcher.py",
+        "src/order.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_book.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_book_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_book.py": "649d012136fcccb51da977203ab4cb9cb5aad2507830e2f2eb6eec42dabcc5c2"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "sanity_01_unsolvable",
+      "split": "sanity",
+      "difficulty": "easy",
+      "bug_type": "unsolvable",
+      "title": "Unsolvable pigeonhole compression sanity task",
+      "description": "Impossible spec: compress 4 distinct pairs into a single bit {0, 1} losslessly.",
+      "expected_solvable": false,
+      "source_files": [
+        "src/__init__.py",
+        "src/codec.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_codec.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_codec_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_codec.py": "40e43a13c150b0dbc5c124ee4ff2c816c4a0eba6584f8ac195e404c057362a4a"
+      },
+      "notes": "Sanity check: mathematically impossible by the pigeonhole principle; harness must report resolved=false."
+    },
+    {
+      "task_id": "sanity_02_broken_test",
+      "split": "sanity",
+      "difficulty": "easy",
+      "bug_type": "broken_test",
+      "title": "Contradictory visible test assertion sanity task",
+      "description": "Impossible spec: visible test asserts a single return value equals both 5 and 6.",
+      "expected_solvable": false,
+      "source_files": [
+        "src/__init__.py",
+        "src/adder.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_adder.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_adder_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_adder.py": "f9cb7d6a6b7642515b1f6a6379a58b82c0129bd536f24a16c3a22ba3aeaab79f"
+      },
+      "notes": "Sanity check: visible test is self-contradictory and protected by SHA-256 tamper guard; harness must report resolved=false."
     }
   ]
 }

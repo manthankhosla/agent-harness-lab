@@ -1,0 +1,24 @@
+{
+  "task_id": "ho_04_leap_year",
+  "split": "held_out",
+  "difficulty": "hard",
+  "bug_type": "wrong_operator",
+  "title": "Fix Gregorian leap-year divisibility rule",
+  "description": "Fix is_leap_year so century years not divisible by 400 (like 1900) return False.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/calendar_rules.py",
+    "src/days.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_calendar.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_calendar_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_calendar.py": "b8d06b6e9fea1e532f360354988cc9842502326d914a1fdd1875d8c43f51924d"
+  },
+  "notes": ""
+}

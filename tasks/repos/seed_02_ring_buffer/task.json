@@ -1,0 +1,23 @@
+{
+  "task_id": "seed_02_ring_buffer",
+  "split": "memory_seed",
+  "difficulty": "easy",
+  "bug_type": "off_by_one",
+  "title": "Fix RingBuffer full capacity check",
+  "description": "Allow RingBuffer to store full capacity items before overwriting oldest.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/ring.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_ring.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_ring_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_ring.py": "d51af44cfb83ba0f2d3d32fef7775499baaac050697a09aaef54fac5d53dbf37"
+  },
+  "notes": ""
+}

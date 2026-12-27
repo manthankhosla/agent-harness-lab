@@ -1,0 +1,24 @@
+{
+  "task_id": "seed_08_env_expand",
+  "split": "memory_seed",
+  "difficulty": "hard",
+  "bug_type": "missing_edge_case",
+  "title": "Use fallback default when env var is missing or empty",
+  "description": "Fix ${VAR:-default} template expansion when VAR is present in env with an empty string value.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/expander.py",
+    "src/tokens.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_expander.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_expander_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_expander.py": "98110186904b25aa3bd49cbe53e02967583a6d67658b49c698f53fe37d285838"
+  },
+  "notes": ""
+}
