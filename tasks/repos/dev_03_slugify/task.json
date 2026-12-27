@@ -1,0 +1,23 @@
+{
+  "task_id": "dev_03_slugify",
+  "split": "dev",
+  "difficulty": "easy",
+  "bug_type": "missing_edge_case",
+  "title": "Strip trailing hyphens after max_len truncation",
+  "description": "Ensure slugify does not leave a trailing hyphen when max_len cuts at a separator.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/text_utils.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_text_utils.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_text_utils_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_text_utils.py": "4bfd4d58f433ef4cb001b1b0a103826f139bb4412d660615fddae8656c7cc50a"
+  },
+  "notes": ""
+}

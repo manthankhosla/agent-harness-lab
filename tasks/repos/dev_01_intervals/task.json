@@ -1,0 +1,23 @@
+{
+  "task_id": "dev_01_intervals",
+  "split": "dev",
+  "difficulty": "easy",
+  "bug_type": "wrong_operator",
+  "title": "Merge touching closed intervals",
+  "description": "Fix closed-interval overlap detection so touching intervals like [1, 3] and [3, 5] merge.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/intervals.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_intervals.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_intervals_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_intervals.py": "80867ec07970d16307911d6a26e9e579ae798771a3b9a49450108f4fbf12d029"
+  },
+  "notes": ""
+}

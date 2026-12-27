@@ -1,0 +1,24 @@
+{
+  "task_id": "dev_05_cart_totals",
+  "split": "dev",
+  "difficulty": "medium",
+  "bug_type": "state_mutation",
+  "title": "Avoid mutating cart LineItems during discount preview",
+  "description": "Make preview_discounted_total pure so repeated previews do not mutate caller items.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/cart.py",
+    "src/models.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_cart.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_cart_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_cart.py": "61d6e34b8d6bfca5d97edcf690c6cde0e53046b329229ec2190866e68b1f1885"
+  },
+  "notes": ""
+}

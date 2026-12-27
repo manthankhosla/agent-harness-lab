@@ -1,0 +1,24 @@
+{
+  "task_id": "dev_08_lru_cache",
+  "split": "dev",
+  "difficulty": "hard",
+  "bug_type": "state_mutation",
+  "title": "Do not evict when updating an existing LRU key at capacity",
+  "description": "Fix LRUCache.put so overwriting an existing key updates its value and recency without evicting another entry.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/cache.py",
+    "src/storage.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_cache.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_cache_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_cache.py": "8d3c1921e2d1dfed54b302a06cfa58eec53ede58725be5b8bcb3f4713cd5d693"
+  },
+  "notes": ""
+}

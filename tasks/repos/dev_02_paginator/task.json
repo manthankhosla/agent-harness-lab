@@ -1,0 +1,23 @@
+{
+  "task_id": "dev_02_paginator",
+  "split": "dev",
+  "difficulty": "easy",
+  "bug_type": "off_by_one",
+  "title": "Fix pagination has_next boundary",
+  "description": "Fix paginate() so has_next is accurate on multi-page results.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/paginator.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_paginator.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_paginator_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_paginator.py": "cdb618d247b91d07630557c77be8ee85d267aa994a13c00c1462c97147af9bf7"
+  },
+  "notes": ""
+}

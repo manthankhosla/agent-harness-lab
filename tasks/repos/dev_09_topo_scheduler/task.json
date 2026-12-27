@@ -1,0 +1,25 @@
+{
+  "task_id": "dev_09_topo_scheduler",
+  "split": "dev",
+  "difficulty": "hard",
+  "bug_type": "off_by_one",
+  "title": "Schedule all DAG waves without dropping the last node",
+  "description": "Fix Kahn's wave scheduler so all reachable tasks are emitted and cycles raise ValueError.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/graph.py",
+    "src/planner.py",
+    "src/runner.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_scheduler.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_scheduler_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_scheduler.py": "83ef87ac5ac9c789dd2cb665750703421e6fdf86d14979ad77eb785442eae603"
+  },
+  "notes": ""
+}

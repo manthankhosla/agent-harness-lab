@@ -1,0 +1,25 @@
+{
+  "task_id": "dev_10_budget_tracker",
+  "split": "dev",
+  "difficulty": "hard",
+  "bug_type": "wrong_default",
+  "title": "Isolate ProjectLedger entries from shared mutable defaults",
+  "description": "Fix ProjectLedger initialization so separate project ledgers do not share expense lists.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/alerts.py",
+    "src/ledger.py",
+    "src/models.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_ledger.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_ledger_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_ledger.py": "7a1fe949ac10b3b1277b9225f04f5f618e39d96c9e0bd7bf70c897b95e2dd2be"
+  },
+  "notes": ""
+}

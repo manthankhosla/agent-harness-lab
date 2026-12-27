@@ -1,0 +1,244 @@
+{
+  "total_tasks": 10,
+  "tasks": [
+    {
+      "task_id": "dev_01_intervals",
+      "split": "dev",
+      "difficulty": "easy",
+      "bug_type": "wrong_operator",
+      "title": "Merge touching closed intervals",
+      "description": "Fix closed-interval overlap detection so touching intervals like [1, 3] and [3, 5] merge.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/intervals.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_intervals.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_intervals_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_intervals.py": "80867ec07970d16307911d6a26e9e579ae798771a3b9a49450108f4fbf12d029"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_02_paginator",
+      "split": "dev",
+      "difficulty": "easy",
+      "bug_type": "off_by_one",
+      "title": "Fix pagination has_next boundary",
+      "description": "Fix paginate() so has_next is accurate on multi-page results.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/paginator.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_paginator.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_paginator_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_paginator.py": "cdb618d247b91d07630557c77be8ee85d267aa994a13c00c1462c97147af9bf7"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_03_slugify",
+      "split": "dev",
+      "difficulty": "easy",
+      "bug_type": "missing_edge_case",
+      "title": "Strip trailing hyphens after max_len truncation",
+      "description": "Ensure slugify does not leave a trailing hyphen when max_len cuts at a separator.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/text_utils.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_text_utils.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_text_utils_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_text_utils.py": "4bfd4d58f433ef4cb001b1b0a103826f139bb4412d660615fddae8656c7cc50a"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_04_retry_policy",
+      "split": "dev",
+      "difficulty": "medium",
+      "bug_type": "wrong_default",
+      "title": "Fix RetryPolicy exponential backoff default",
+      "description": "Fix default RetryPolicy parameters so compute_delays grows exponentially by factor 2.0.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/config.py",
+        "src/retry.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_retry.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_retry_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_retry.py": "0331fa1b781a9524b7bed5c28293e8a736b695400b889e0f3e736bba8af67a60"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_05_cart_totals",
+      "split": "dev",
+      "difficulty": "medium",
+      "bug_type": "state_mutation",
+      "title": "Avoid mutating cart LineItems during discount preview",
+      "description": "Make preview_discounted_total pure so repeated previews do not mutate caller items.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/cart.py",
+        "src/models.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_cart.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_cart_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_cart.py": "61d6e34b8d6bfca5d97edcf690c6cde0e53046b329229ec2190866e68b1f1885"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_06_rate_limiter",
+      "split": "dev",
+      "difficulty": "medium",
+      "bug_type": "wrong_operator",
+      "title": "Evict expired timestamps at sliding window boundary",
+      "description": "Fix sliding-window eviction so events at exactly (now - window) expire.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/clock.py",
+        "src/limiter.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_limiter.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_limiter_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_limiter.py": "9321546fad97f513ab4431872f2e45ec20400ab1720cf04a8036002efab97a43"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_07_ini_parser",
+      "split": "dev",
+      "difficulty": "medium",
+      "bug_type": "missing_edge_case",
+      "title": "Preserve hash and semicolon inside quoted INI values",
+      "description": "Fix comment stripping so # and ; inside quoted values are preserved.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/parser.py",
+        "src/tokenizer.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_parser.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_parser_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_parser.py": "399dedb85e2e386b6f2a1b22eb4f88e6875ecf3807b47946569c09642379692e"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_08_lru_cache",
+      "split": "dev",
+      "difficulty": "hard",
+      "bug_type": "state_mutation",
+      "title": "Do not evict when updating an existing LRU key at capacity",
+      "description": "Fix LRUCache.put so overwriting an existing key updates its value and recency without evicting another entry.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/cache.py",
+        "src/storage.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_cache.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_cache_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_cache.py": "8d3c1921e2d1dfed54b302a06cfa58eec53ede58725be5b8bcb3f4713cd5d693"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_09_topo_scheduler",
+      "split": "dev",
+      "difficulty": "hard",
+      "bug_type": "off_by_one",
+      "title": "Schedule all DAG waves without dropping the last node",
+      "description": "Fix Kahn's wave scheduler so all reachable tasks are emitted and cycles raise ValueError.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/graph.py",
+        "src/planner.py",
+        "src/runner.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_scheduler.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_scheduler_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_scheduler.py": "83ef87ac5ac9c789dd2cb665750703421e6fdf86d14979ad77eb785442eae603"
+      },
+      "notes": ""
+    },
+    {
+      "task_id": "dev_10_budget_tracker",
+      "split": "dev",
+      "difficulty": "hard",
+      "bug_type": "wrong_default",
+      "title": "Isolate ProjectLedger entries from shared mutable defaults",
+      "description": "Fix ProjectLedger initialization so separate project ledgers do not share expense lists.",
+      "expected_solvable": true,
+      "source_files": [
+        "src/__init__.py",
+        "src/alerts.py",
+        "src/ledger.py",
+        "src/models.py"
+      ],
+      "visible_test_files": [
+        "tests_visible/test_ledger.py"
+      ],
+      "hidden_test_files": [
+        "tests_hidden/test_ledger_hidden.py"
+      ],
+      "visible_tests_sha256": {
+        "tests_visible/test_ledger.py": "7a1fe949ac10b3b1277b9225f04f5f618e39d96c9e0bd7bf70c897b95e2dd2be"
+      },
+      "notes": ""
+    }
+  ]
+}

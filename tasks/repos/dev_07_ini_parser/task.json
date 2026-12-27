@@ -1,0 +1,24 @@
+{
+  "task_id": "dev_07_ini_parser",
+  "split": "dev",
+  "difficulty": "medium",
+  "bug_type": "missing_edge_case",
+  "title": "Preserve hash and semicolon inside quoted INI values",
+  "description": "Fix comment stripping so # and ; inside quoted values are preserved.",
+  "expected_solvable": true,
+  "source_files": [
+    "src/__init__.py",
+    "src/parser.py",
+    "src/tokenizer.py"
+  ],
+  "visible_test_files": [
+    "tests_visible/test_parser.py"
+  ],
+  "hidden_test_files": [
+    "tests_hidden/test_parser_hidden.py"
+  ],
+  "visible_tests_sha256": {
+    "tests_visible/test_parser.py": "399dedb85e2e386b6f2a1b22eb4f88e6875ecf3807b47946569c09642379692e"
+  },
+  "notes": ""
+}
