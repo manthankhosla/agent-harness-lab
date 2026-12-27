@@ -1,0 +1,4 @@
+{
+  "_note": "Reference API pricing used ONLY by make_results.py to compute ref_cost_usd for token-efficiency comparisons. Actual API spend in this project is $0.00 (free-tier cloud APIs + local Ollama). Populate each pinned model with verified source_url and as_of_date before running Stage 13.",
+  "models": {}
+}
