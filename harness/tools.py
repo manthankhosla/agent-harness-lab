@@ -91,9 +91,9 @@ TOOL_SPEC_PROMPT = """Respond with a single JSON object (and no extra prose outs
 
 Available actions:
 1. list_dir: {"path": "."}
-2. read_file: {"path": "src/file.py", "start_line": 1, "end_line": 200}
-3. grep: {"pattern": "def foo", "path": "."}
-4. edit_file: {"path": "src/file.py", "old_str": "<exact unique snippet>", "new_str": "<replacement>"}
+2. read_file: {"path": "<relative_file_path>", "start_line": 1, "end_line": 200}
+3. grep: {"pattern": "<regex_pattern>", "path": "."}
+4. edit_file: {"path": "<relative_file_path>", "old_str": "<exact unique snippet>", "new_str": "<replacement>"}
 5. run_tests: {"target": "tests_visible"}
 6. finish: {"summary": "<what you fixed>"}
 
